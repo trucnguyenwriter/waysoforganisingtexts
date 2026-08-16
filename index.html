@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ways Of Organising Texts - Visual Grammar & Active Recall</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FCFBF7',
+                            100: '#FAF7F2',
+                            200: '#F3EFE6',
+                            300: '#E8E1D1',
+                        },
+                        textbook: {
+                            purple: '#7E22CE',
+                            lightPurple: '#F3E8FF',
+                            accent: '#6B21A8',
+                            dark: '#2D1537'
+                        },
+                        sage: {
+                            100: '#ECFDF5',
+                            500: '#10B981',
+                            700: '#047857'
+                        },
+                        amberAccent: {
+                            100: '#FEF3C7',
+                            500: '#F59E0B',
+                            800: '#92400E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2D3748;
+            font-family: 'Inter', sans-serif;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(126, 34, 206, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F3EFE6;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D8B4FE;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #A855F7;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-cream-300 px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-textbook-purple text-white flex items-center justify-center font-bold text-xl shadow-md">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-textbook-dark tracking-tight">Ways Of Organising Texts</h1>
+                    <p class="text-xs text-purple-900/70 font-medium">Visual Grammar & Active Recall Learning System</p>
+                </div>
+            </div>
+
+            <!-- View Switching Tabs -->
+            <nav class="flex items-center bg-cream-200/80 p-1.5 rounded-xl border border-cream-300">
+                <button id="nav-study" onclick="switchTab('study')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white text-textbook-purple shadow-sm">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>1. Visual Study</span>
+                </button>
+                <button id="nav-recall" onclick="switchTab('recall')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-gray-600 hover:text-textbook-purple">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>2. Active Recall Hub</span>
+                </button>
+                <button id="nav-notes" onclick="switchTab('notes')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-gray-600 hover:text-textbook-purple relative">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    <span>3. My Notes</span>
+                    <span id="notes-badge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-8">
+
+        <!-- TAB 1: VISUAL STUDY MODULES -->
+        <section id="tab-study" class="space-y-8">
+            
+            <!-- Quick Visual Banner & Index -->
+            <div class="bg-gradient-to-r from-purple-100 via-cream-100 to-purple-50 rounded-2xl p-6 border border-purple-200/60 card-shadow flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-block px-3 py-1 bg-textbook-purple/10 text-textbook-purple text-xs font-bold rounded-full uppercase tracking-wider">
+                        Native Grammar Blueprint
+                    </span>
+                    <h2 class="text-2xl font-bold text-gray-900">100% Visual Grammar Blueprint</h2>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Deconstruct sentence structures, informational progression, emphasis mechanisms, and cohesion. Designed specifically for visual learners using native speaker mental models.
+                    </p>
+                </div>
+                <!-- Jump Navigation Buttons -->
+                <div class="flex flex-wrap gap-2 justify-center md:justify-end">
+                    <a href="#section-1" class="px-3 py-1.5 bg-white hover:bg-purple-50 text-xs font-semibold text-textbook-purple border border-purple-200 rounded-lg transition-colors">1. The Subject</a>
+                    <a href="#section-2" class="px-3 py-1.5 bg-white hover:bg-purple-50 text-xs font-semibold text-textbook-purple border border-purple-200 rounded-lg transition-colors">2. Ellipsis</a>
+                    <a href="#section-3" class="px-3 py-1.5 bg-white hover:bg-purple-50 text-xs font-semibold text-textbook-purple border border-purple-200 rounded-lg transition-colors">3. Zigzag Flow</a>
+                    <a href="#section-4" class="px-3 py-1.5 bg-white hover:bg-purple-50 text-xs font-semibold text-textbook-purple border border-purple-200 rounded-lg transition-colors">4. Emphasis</a>
+                    <a href="#section-5" class="px-3 py-1.5 bg-white hover:bg-purple-50 text-xs font-semibold text-textbook-purple border border-purple-200 rounded-lg transition-colors">5. Repetition</a>
+                </div>
+            </div>
+
+            <!-- GRAMMAR UNIT 1: THE SUBJECT -->
+            <article id="section-1" class="bg-white rounded-2xl border border-cream-300 card-shadow overflow-hidden scroll-mt-24">
+                <div class="bg-purple-900/5 px-6 py-4 border-b border-cream-300 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-textbook-purple text-white flex items-center justify-center font-bold">1</span>
+                        <h3 class="text-lg font-bold text-textbook-dark uppercase tracking-wide">The Subject</h3>
+                    </div>
+                    <span class="text-xs font-mono bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md font-semibold">Subject Choice Strategy</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Rule Overview -->
+                    <p class="text-sm text-gray-700 bg-cream-100 p-4 rounded-xl border border-cream-200">
+                        <strong class="text-textbook-purple">Core Rule:</strong> We use different kinds of words as subjects depending on the context (spoken vs. written, informal vs. formal).
+                    </p>
+
+                    <!-- Visual Comparison Grid: Informal vs Formal -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Informal Contexts -->
+                        <div class="p-5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-4">
+                            <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                                <span class="font-bold text-amber-900 text-sm tracking-wide">Informal Contexts</span>
+                                <span class="text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-mono">e.g. Conversation</span>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-xs font-bold text-gray-500 uppercase">Primary Word Class</p>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-amber-300 rounded-lg font-semibold text-amber-900 text-sm">
+                                    <i class="fa-solid fa-user text-amber-600"></i>
+                                    <span>Personal Pronouns</span>
+                                    <span class="text-xs font-mono text-amber-700">(I, you, we)</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Visual Diagram Example -->
+                            <div class="bg-white p-3.5 rounded-lg border border-amber-200 space-y-2 font-mono text-xs">
+                                <div class="text-gray-800">
+                                    "First <span class="bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded font-bold">I</span> need to ask about your household. Do <span class="bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded font-bold">you</span> live alone?"
+                                </div>
+                                <div class="text-gray-800 border-t border-dashed border-amber-200 pt-2">
+                                    "No, <span class="bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded font-bold">I</span> live with my family."
+                                </div>
+                            </div>
+
+                            <!-- Native Logic -->
+                            <div class="text-xs text-amber-900/90 bg-amber-100/50 p-3 rounded-lg space-y-1">
+                                <p class="font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-brain text-amber-700"></i> Native Speaker Logic:
+                                </p>
+                                <p class="leading-relaxed">Spoken conversation relies on immediate interpersonal connection. Personal pronouns point directly to speakers and listeners active in the speech situation.</p>
+                            </div>
+                        </div>
+
+                        <!-- Formal Contexts -->
+                        <div class="p-5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-4">
+                            <div class="flex items-center justify-between border-b border-blue-200 pb-2">
+                                <span class="font-bold text-blue-900 text-sm tracking-wide">Formal Contexts</span>
+                                <span class="text-xs bg-blue-200 text-blue-900 px-2 py-0.5 rounded font-mono">e.g. Academic Writing</span>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-xs font-bold text-gray-500 uppercase">Primary Word Class</p>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-blue-300 rounded-lg font-semibold text-blue-900 text-sm">
+                                    <i class="fa-solid fa-layer-group text-blue-600"></i>
+                                    <span>Nouns / Noun Phrases</span>
+                                </div>
+                            </div>
+
+                            <!-- Visual Diagram Example -->
+                            <div class="bg-white p-3.5 rounded-lg border border-blue-200 space-y-2 font-mono text-xs">
+                                <div class="text-gray-800">
+                                    "<span class="bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded font-bold">Most people</span> tend to go to the same store on the same day of the week each time."
+                                </div>
+                            </div>
+
+                            <!-- Native Logic -->
+                            <div class="text-xs text-blue-900/90 bg-blue-100/50 p-3 rounded-lg space-y-1">
+                                <p class="font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-brain text-blue-700"></i> Native Speaker Logic:
+                                </p>
+                                <p class="leading-relaxed">Academic prose aims for objectivity. Using general nouns or noun phrases removes personal bias, making statements sound <strong>factual rather than personal</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-part: The Introductory It -->
+                    <div class="border-t border-cream-200 pt-6 space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 bg-textbook-purple text-white text-xs font-bold rounded">SUB-RULE</span>
+                            <h4 class="text-base font-bold text-textbook-dark">The Introductory It</h4>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            We often use expressions beginning with <strong>'it'</strong> when the pronoun does not refer to any specific noun (e.g., <em>it is important, it is clear, it is useful, it is possible, it is difficult, it is likely, it seems, it appears</em>).
+                        </p>
+
+                        <!-- Formula & Condition Banner -->
+                        <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold text-purple-900 uppercase tracking-wide block mb-1">Trigger Condition</span>
+                                <p class="text-xs text-purple-950">When the true subject of the sentence is an <strong>Infinitive</strong> (to do), <strong>-ing clause</strong>, or <strong>That-clause</strong>.</p>
+                            </div>
+                            <div class="px-3 py-1.5 bg-white border border-purple-300 rounded-lg text-xs font-mono font-bold text-textbook-purple">
+                                Introductory "It" + Predicate + [Infinitive / -ing / That-clause]
+                            </div>
+                        </div>
+
+                        <!-- Side-by-side Correct vs Incorrect Visual -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                            <!-- Example 1 -->
+                            <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                                <div class="flex items-center text-green-700 font-bold gap-1.5">
+                                    <i class="fa-solid fa-circle-check"></i> Standard / Natural
+                                </div>
+                                <p class="text-purple-950 font-bold">
+                                    "<span class="bg-purple-200 text-purple-900 px-1 rounded">It is important to note that</span> these respondents were interviewed at the supermarket."
+                                </p>
+                                <div class="flex items-center text-red-600 font-bold gap-1.5 border-t border-gray-200 pt-2">
+                                    <i class="fa-solid fa-circle-xmark"></i> Unnatural / Avoid in Writing
+                                </div>
+                                <p class="text-red-700 line-through opacity-75">
+                                    "To note that these respondents were interviewed at the supermarket is important."
+                                </p>
+                            </div>
+
+                            <!-- Example 2 -->
+                            <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                                <div class="flex items-center text-green-700 font-bold gap-1.5">
+                                    <i class="fa-solid fa-circle-check"></i> Standard / Natural
+                                </div>
+                                <p class="text-purple-950 font-bold">
+                                    "<span class="bg-purple-200 text-purple-900 px-1 rounded">It is clear that</span> women do most of the shopping."
+                                </p>
+                                <div class="flex items-center text-red-600 font-bold gap-1.5 border-t border-gray-200 pt-2">
+                                    <i class="fa-solid fa-circle-xmark"></i> Unnatural / Avoid in Writing
+                                </div>
+                                <p class="text-red-700 line-through opacity-75">
+                                    "That women do most of the shopping is clear."
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Native Speaker Logic -->
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                            <strong class="text-emerald-900 flex items-center gap-1.5 text-sm">
+                                <i class="fa-solid fa-lightbulb text-emerald-600"></i> End-Weight Principle (Native Logic)
+                            </strong>
+                            <p class="leading-relaxed">
+                                English sentences dislike being "top-heavy" (starting with long complex clauses before reaching the main verb). Using dummy <strong>'It'</strong> allows the speaker to deliver the core predicate immediately while placing heavy informative clauses smoothly at the end.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Note Taking Box -->
+                    <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+                        <label for="note-section-1" class="text-xs font-bold text-gray-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-textbook-purple"></i> My Notes for Unit 1 (The Subject):</span>
+                            <span class="text-[10px] text-gray-500 font-normal">Auto-saved locally</span>
+                        </label>
+                        <textarea id="note-section-1" rows="2" placeholder="Add your custom observations or memory triggers here..." class="w-full text-xs p-2.5 rounded-lg border border-cream-300 focus:ring-2 focus:ring-purple-400 focus:outline-none bg-white text-gray-800" oninput="saveNote('note-section-1')"></textarea>
+                    </div>
+                </div>
+            </article>
+
+            <!-- GRAMMAR UNIT 2: ELLIPSIS: LEAVING WORDS OUT -->
+            <article id="section-2" class="bg-white rounded-2xl border border-cream-300 card-shadow overflow-hidden scroll-mt-24">
+                <div class="bg-purple-900/5 px-6 py-4 border-b border-cream-300 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-textbook-purple text-white flex items-center justify-center font-bold">2</span>
+                        <h3 class="text-lg font-bold text-textbook-dark uppercase tracking-wide">Ellipsis: leaving words out</h3>
+                    </div>
+                    <span class="text-xs font-mono bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md font-semibold">Conciseness & Flow</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <p class="text-sm text-gray-700 bg-cream-100 p-4 rounded-xl border border-cream-200">
+                        <strong class="text-textbook-purple">Core Principle:</strong> We can leave out the subject of a verb to <strong>avoid repetition</strong>, as well as any other repeated words such as auxiliaries or other verbs when connected in coordinated clauses.
+                    </p>
+
+                    <!-- Ellipsis Visual Mechanics -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Visual Breakdown of Omitted Elements</h4>
+                        
+                        <!-- Example Breakdown 1 -->
+                        <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200 space-y-2">
+                            <span class="text-xs font-bold text-purple-900">Example A: Omitted Subject Pronoun</span>
+                            <div class="p-3 bg-white rounded-lg border border-purple-200 font-mono text-xs leading-relaxed">
+                                The respondents were interviewed at the supermarket and <span class="bg-purple-200 text-purple-900 px-2 py-0.5 rounded font-bold border border-purple-300 line-through decoration-purple-700">(they)</span> were not a random sample of the general public.
+                            </div>
+                            <p class="text-xs text-gray-600">The subject <code class="bg-gray-100 px-1 rounded">they</code> is omitted because it strictly refers back to <code class="bg-gray-100 px-1 rounded">The respondents</code>.</p>
+                        </div>
+
+                        <!-- Example Breakdown 2 -->
+                        <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200 space-y-2">
+                            <span class="text-xs font-bold text-purple-900">Example B: Omitted Subject + Auxiliary Verb</span>
+                            <div class="p-3 bg-white rounded-lg border border-purple-200 font-mono text-xs leading-relaxed">
+                                The students were researching and <span class="bg-purple-200 text-purple-900 px-2 py-0.5 rounded font-bold border border-purple-300 line-through decoration-purple-700">(they were)</span> planning their seminar presentations.
+                            </div>
+                            <p class="text-xs text-gray-600">Both subject <code class="bg-gray-100 px-1 rounded">they</code> and auxiliary verb <code class="bg-gray-100 px-1 rounded">were</code> are safely omitted without losing temporal or subject clarity.</p>
+                        </div>
+                    </div>
+
+                    <!-- Native Logic Box -->
+                    <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-950 space-y-1">
+                        <strong class="text-amber-900 flex items-center gap-1.5 text-sm">
+                            <i class="fa-solid fa-brain text-amber-700"></i> Cognitive Economy Logic
+                        </strong>
+                        <p class="leading-relaxed">
+                            Native speakers trim unnecessary linguistic weight. Once an actor and timeframe are established in a single compound sentence, repeating them slows down reading velocity and sounds childish or overly robotic.
+                        </p>
+                    </div>
+
+                    <!-- Note Taking Box -->
+                    <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+                        <label for="note-section-2" class="text-xs font-bold text-gray-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-textbook-purple"></i> My Notes for Unit 2 (Ellipsis):</span>
+                            <span class="text-[10px] text-gray-500 font-normal">Auto-saved locally</span>
+                        </label>
+                        <textarea id="note-section-2" rows="2" placeholder="Add your custom observations or memory triggers here..." class="w-full text-xs p-2.5 rounded-lg border border-cream-300 focus:ring-2 focus:ring-purple-400 focus:outline-none bg-white text-gray-800" oninput="saveNote('note-section-2')"></textarea>
+                    </div>
+                </div>
+            </article>
+
+            <!-- GRAMMAR UNIT 3: ORGANISING INFORMATION IN A TEXT (ZIGZAG PATTERN) -->
+            <article id="section-3" class="bg-white rounded-2xl border border-cream-300 card-shadow overflow-hidden scroll-mt-24">
+                <div class="bg-purple-900/5 px-6 py-4 border-b border-cream-300 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-textbook-purple text-white flex items-center justify-center font-bold">3</span>
+                        <h3 class="text-lg font-bold text-textbook-dark uppercase tracking-wide">Organising information in a text</h3>
+                    </div>
+                    <span class="text-xs font-mono bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md font-semibold">The Zigzag Pattern</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 text-sm text-purple-950 space-y-2">
+                        <p><strong>Core Rule in Formal Academic Writing:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1 text-xs">
+                            <li>We usually start clauses or sentences with <strong>information that has been mentioned before</strong> (Known Information).</li>
+                            <li>We usually place <strong>new information</strong> at the end of the clause or sentence.</li>
+                            <li>This structure creates a logical <strong>'Zigzag Pattern'</strong> where new ideas at the end of sentence #1 become known anchors at the start of sentence #2.</li>
+                        </ul>
+                    </div>
+
+                    <!-- High-Impact Visual Diagram: Exact Replica of Textbook Diagram -->
+                    <div class="p-6 bg-cream-100 rounded-2xl border border-cream-300 space-y-6">
+                        <h4 class="text-center text-xs font-extrabold uppercase tracking-widest text-textbook-purple">
+                            Visual Cohesion Architecture (Zigzag Pattern)
+                        </h4>
+
+                        <div class="space-y-8 max-w-3xl mx-auto font-mono text-xs sm:text-sm">
+                            
+                            <!-- Sentence 1 -->
+                            <div class="p-4 bg-white rounded-xl border-2 border-purple-200 relative shadow-sm">
+                                <span class="absolute -top-3 left-4 px-2 py-0.5 bg-purple-100 text-purple-900 font-bold text-[11px] rounded border border-purple-200">Sentence 1</span>
+                                <div class="pt-2 text-gray-800 leading-relaxed">
+                                    People appear to do their shopping on a weekly basis at 
+                                    <span class="inline-block bg-purple-200 text-purple-950 px-2 py-1 rounded border-b-2 border-purple-600 font-bold">
+                                        large supermarkets.
+                                    </span>
+                                </div>
+                                <div class="text-right mt-1">
+                                    <span class="text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                                        <i class="fa-solid fa-sparkles"></i> NEW INFORMATION
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Connector Arrow Visual -->
+                            <div class="flex items-center justify-center my-[-12px] relative z-10">
+                                <div class="bg-textbook-purple text-white px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-md animate-bounce">
+                                    <span>Transform: New Info &rarr; Mentioned Before</span>
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </div>
+                            </div>
+
+                            <!-- Sentence 2 -->
+                            <div class="p-4 bg-white rounded-xl border-2 border-purple-200 relative shadow-sm">
+                                <span class="absolute -top-3 left-4 px-2 py-0.5 bg-purple-100 text-purple-900 font-bold text-[11px] rounded border border-purple-200">Sentence 2</span>
+                                <div class="pt-2 text-gray-800 leading-relaxed">
+                                    <span class="inline-block bg-purple-200 text-purple-950 px-2 py-1 rounded border-b-2 border-purple-600 font-bold">
+                                        These supermarkets
+                                    </span>,
+                                    seem to have largely replaced 
+                                    <span class="inline-block bg-amber-200 text-amber-950 px-2 py-1 rounded border-b-2 border-amber-600 font-bold">
+                                        the smaller, individual shops.
+                                    </span>
+                                </div>
+                                <div class="flex justify-between mt-2 text-[10px] font-bold">
+                                    <span class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                                        <i class="fa-solid fa-link"></i> MENTIONED BEFORE
+                                    </span>
+                                    <span class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                        <i class="fa-solid fa-sparkles"></i> NEW INFORMATION
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white/80 rounded-xl text-center text-xs text-gray-600 italic">
+                            "The new information in the first sentence becomes known information in the second sentence."
+                        </div>
+                    </div>
+
+                    <!-- Native Logic -->
+                    <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 text-xs text-blue-950 space-y-1">
+                        <strong class="text-blue-900 flex items-center gap-1.5 text-sm">
+                            <i class="fa-solid fa-brain text-blue-700"></i> Cognitive Bridging Principle (Given-before-New)
+                        </strong>
+                        <p class="leading-relaxed">
+                            Human brains process text effortlessly when new concepts are anchored to previously understood context. Starting a sentence with unannounced brand-new facts forces reader disorientation.
+                        </p>
+                    </div>
+
+                    <!-- Note Taking Box -->
+                    <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+                        <label for="note-section-3" class="text-xs font-bold text-gray-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-textbook-purple"></i> My Notes for Unit 3 (Zigzag Pattern):</span>
+                            <span class="text-[10px] text-gray-500 font-normal">Auto-saved locally</span>
+                        </label>
+                        <textarea id="note-section-3" rows="2" placeholder="Add your custom observations or memory triggers here..." class="w-full text-xs p-2.5 rounded-lg border border-cream-300 focus:ring-2 focus:ring-purple-400 focus:outline-none bg-white text-gray-800" oninput="saveNote('note-section-3')"></textarea>
+                    </div>
+                </div>
+            </article>
+
+            <!-- GRAMMAR UNIT 4: ADDING EMPHASIS OR CONTRAST IN A TEXT -->
+            <article id="section-4" class="bg-white rounded-2xl border border-cream-300 card-shadow overflow-hidden scroll-mt-24">
+                <div class="bg-purple-900/5 px-6 py-4 border-b border-cream-300 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-textbook-purple text-white flex items-center justify-center font-bold">4</span>
+                        <h3 class="text-lg font-bold text-textbook-dark uppercase tracking-wide">Adding emphasis or contrast in a text</h3>
+                    </div>
+                    <span class="text-xs font-mono bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md font-semibold">It-Clauses & What-Clauses</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <p class="text-sm text-gray-700 bg-cream-100 p-4 rounded-xl border border-cream-200">
+                        <strong class="text-textbook-purple">Core Principle:</strong> We can use <strong>it-clauses</strong> and <strong>what-clauses</strong> (cleft sentences) to emphasize or highlight the information that directly follows them.
+                    </p>
+
+                    <!-- Split Focus: It-Clauses vs What-Clauses -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- IT-CLAUSES -->
+                        <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-4">
+                            <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+                                <h4 class="font-bold text-textbook-purple text-base">It-clauses</h4>
+                                <span class="text-xs bg-purple-200 text-purple-900 font-mono px-2 py-0.5 rounded font-bold">Front-Focus Spotlight</span>
+                            </div>
+
+                            <!-- Formula Box -->
+                            <div class="p-3 bg-white rounded-xl border border-purple-300 font-mono text-xs font-bold text-purple-900 shadow-sm text-center">
+                                It + be + main focus + relative clause
+                            </div>
+
+                            <!-- Example Diagram -->
+                            <div class="bg-white p-3.5 rounded-xl border border-purple-200 text-xs space-y-3 font-mono">
+                                <div class="bg-purple-100 p-2.5 rounded text-purple-950 font-bold border border-purple-300">
+                                    <span class="text-purple-700">It is still</span> 
+                                    <span class="bg-purple-300 text-purple-950 px-1 py-0.5 rounded underline decoration-purple-600">the women</span> 
+                                    <span class="text-purple-700">who</span> do most of the shopping.
+                                </div>
+
+                                <div class="space-y-1.5 pt-2 text-[11px] font-sans">
+                                    <p class="font-bold text-gray-600">Sentence Contrast:</p>
+                                    <p class="text-gray-600">
+                                        <span class="font-bold text-gray-800">No emphasis:</span> "The women still do most of the household shopping at local supermarkets."
+                                    </p>
+                                    <p class="text-purple-950 font-semibold">
+                                        <span class="font-bold text-purple-800">With emphasis:</span> "It is still the women who do most..." <span class="text-[10px] text-purple-700 font-normal">(Emphasizes the women)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Warning Block -->
+                            <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs space-y-1">
+                                <span class="text-red-700 font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Mandatory Warning
+                                </span>
+                                <p class="text-red-900 font-mono text-[11px]">
+                                    ⚠️ We cannot say: <span class="line-through">"They are still the women who do most of the shopping."</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WHAT-CLAUSES -->
+                        <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-4">
+                            <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                                <h4 class="font-bold text-amber-900 text-base">What-clauses</h4>
+                                <span class="text-xs bg-amber-200 text-amber-900 font-mono px-2 py-0.5 rounded font-bold">Pseudo-Cleft Focus</span>
+                            </div>
+
+                            <!-- Formula Box -->
+                            <div class="p-3 bg-white rounded-xl border border-amber-300 font-mono text-xs font-bold text-amber-900 shadow-sm text-center">
+                                What + secondary focus + be + main focus
+                            </div>
+
+                            <!-- Example Diagram -->
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 text-xs space-y-3 font-mono">
+                                <div class="bg-amber-100 p-2.5 rounded text-amber-950 font-bold border border-amber-300">
+                                    <span class="text-amber-800">What I like</span> 
+                                    <span class="text-amber-800">is</span> 
+                                    <span class="bg-amber-300 text-amber-950 px-1 py-0.5 rounded underline decoration-amber-600">being able to see the products.</span>
+                                </div>
+
+                                <div class="space-y-1.5 pt-2 text-[11px] font-sans">
+                                    <p class="font-bold text-gray-600">Sentence Contrast:</p>
+                                    <p class="text-gray-600">
+                                        <span class="font-bold text-gray-800">No emphasis:</span> "I like seeing the products."
+                                    </p>
+                                    <p class="text-amber-950 font-semibold">
+                                        <span class="font-bold text-amber-800">With emphasis:</span> "What I like is seeing the products." <span class="text-[10px] text-amber-800 font-normal">(Highlights seeing products in contrast with online shopping)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Sub-rule Note -->
+                            <div class="p-3 bg-white border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+                                <span class="font-bold text-amber-800">Grammar Lock:</span>
+                                <p>We normally use a <strong>singular verb</strong> (e.g. <em>is/was</em>) after a what-clause.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note Taking Box -->
+                    <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+                        <label for="note-section-4" class="text-xs font-bold text-gray-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-textbook-purple"></i> My Notes for Unit 4 (Emphasis & Contrast):</span>
+                            <span class="text-[10px] text-gray-500 font-normal">Auto-saved locally</span>
+                        </label>
+                        <textarea id="note-section-4" rows="2" placeholder="Add your custom observations or memory triggers here..." class="w-full text-xs p-2.5 rounded-lg border border-cream-300 focus:ring-2 focus:ring-purple-400 focus:outline-none bg-white text-gray-800" oninput="saveNote('note-section-4')"></textarea>
+                    </div>
+                </div>
+            </article>
+
+            <!-- GRAMMAR UNIT 5: REPEATING IDEAS IN A TEXT -->
+            <article id="section-5" class="bg-white rounded-2xl border border-cream-300 card-shadow overflow-hidden scroll-mt-24">
+                <div class="bg-purple-900/5 px-6 py-4 border-b border-cream-300 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-textbook-purple text-white flex items-center justify-center font-bold">5</span>
+                        <h3 class="text-lg font-bold text-textbook-dark uppercase tracking-wide">Repeating ideas in a text</h3>
+                    </div>
+                    <span class="text-xs font-mono bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md font-semibold">Pronouns & Synonyms</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <p class="text-sm text-gray-700 bg-cream-100 p-4 rounded-xl border border-cream-200">
+                        <strong class="text-textbook-purple">Core Principle:</strong> We can link ideas across sentences or clauses by using <strong>related words</strong> without repeating exact vocabulary.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Device 1: Pronouns -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                                <h4 class="font-bold text-emerald-900 text-sm">Pronoun Reference</h4>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200 font-mono text-xs leading-relaxed text-gray-800 space-y-2">
+                                <p>
+                                    "Most people tend to go to the same store on the same day of the week each time, and 
+                                    <span class="bg-emerald-200 text-emerald-950 font-bold px-1.5 py-0.5 rounded border border-emerald-400">they</span> 
+                                    spend between £100 and £200..."
+                                </p>
+                                <div class="text-[11px] text-emerald-800 font-sans border-t border-emerald-100 pt-2 font-bold">
+                                    Reference Mapping: <code class="bg-emerald-100 px-1 py-0.5 rounded text-emerald-900">they = most people</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Device 2: Synonyms or Rewording -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                                <h4 class="font-bold text-indigo-900 text-sm">Synonyms or Rewording</h4>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-indigo-200 font-mono text-xs leading-relaxed text-gray-800 space-y-2">
+                                <p>
+                                    "These <span class="bg-indigo-200 text-indigo-950 font-bold px-1.5 py-0.5 rounded border border-indigo-300">supermarkets</span> seem to have largely replaced individual shops. Most people tend to go to the same <span class="bg-indigo-200 text-indigo-950 font-bold px-1.5 py-0.5 rounded border border-indigo-300">store</span>..."
+                                </p>
+                                <div class="text-[11px] text-indigo-800 font-sans border-t border-indigo-100 pt-2 font-bold">
+                                    Semantic Equivalence: <code class="bg-indigo-100 px-1 py-0.5 rounded text-indigo-900">supermarket = store</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note Taking Box -->
+                    <div class="bg-cream-100 p-4 rounded-xl border border-cream-300 space-y-2">
+                        <label for="note-section-5" class="text-xs font-bold text-gray-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-textbook-purple"></i> My Notes for Unit 5 (Repeating Ideas):</span>
+                            <span class="text-[10px] text-gray-500 font-normal">Auto-saved locally</span>
+                        </label>
+                        <textarea id="note-section-5" rows="2" placeholder="Add your custom observations or memory triggers here..." class="w-full text-xs p-2.5 rounded-lg border border-cream-300 focus:ring-2 focus:ring-purple-400 focus:outline-none bg-white text-gray-800" oninput="saveNote('note-section-5')"></textarea>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- TAB 2: ACTIVE RECALL HUB -->
+        <section id="tab-recall" class="hidden space-y-8">
+            
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-bold text-textbook-dark flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-textbook-purple"></i> Active Recall Practice Hub
+                    </h2>
+                    <span class="text-xs bg-purple-100 text-textbook-purple font-bold px-3 py-1 rounded-full">
+                        Memory Consolidation Engine
+                    </span>
+                </div>
+                <p class="text-xs text-gray-600">
+                    Test your mental retrieval using visual flashcards, cleft sentence transformations, zigzag text ordering, and interactive gap-filling quizzes.
+                </p>
+            </div>
+
+            <!-- ACTIVE RECALL SUB-MODULE 1: VISUAL FLASHCARDS -->
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-6">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900">Module A: Visual Flashcard Active Recall</h3>
+                        <p class="text-xs text-gray-500">Click card to flip and verify your memory.</p>
+                    </div>
+                    <span id="flashcard-counter" class="text-xs font-mono font-bold text-textbook-purple bg-purple-50 px-3 py-1 rounded-lg border border-purple-200">Card 1 / 5</span>
+                </div>
+
+                <!-- Flashcard Container -->
+                <div class="max-w-xl mx-auto">
+                    <div id="flashcard-element" class="flip-card w-full h-64 cursor-pointer" onclick="toggleFlashcard()">
+                        <div class="flip-card-inner relative w-full h-full rounded-2xl border-2 border-purple-200 bg-cream-50 card-shadow p-6 flex flex-col justify-between">
+                            
+                            <!-- Front -->
+                            <div class="flip-card-front absolute inset-0 p-6 flex flex-col justify-between items-center text-center bg-white rounded-2xl">
+                                <span id="fc-tag" class="text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-textbook-purple px-2.5 py-1 rounded-md">Grammar Concept</span>
+                                <div id="fc-question" class="text-base sm:text-lg font-bold text-gray-800 my-auto">
+                                    When should we use "Introductory It"?
+                                </div>
+                                <span class="text-xs text-gray-400 font-semibold flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate text-purple-400"></i> Click to reveal answer
+                                </span>
+                            </div>
+
+                            <!-- Back -->
+                            <div class="flip-card-back absolute inset-0 p-6 flex flex-col justify-between items-center text-center bg-purple-900 text-white rounded-2xl">
+                                <span class="text-[11px] font-bold uppercase tracking-wider bg-purple-800 text-purple-200 px-2.5 py-1 rounded-md">Native Explanation</span>
+                                <div id="fc-answer" class="text-xs sm:text-sm font-medium leading-relaxed my-auto text-purple-100">
+                                    When the subject is an Infinitive, -ing, or That-clause, preventing top-heavy sentences (End-Weight Principle).
+                                </div>
+                                <span class="text-xs text-purple-300 font-semibold">Click to flip back</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex items-center justify-between mt-6">
+                        <button onclick="prevFlashcard()" class="px-4 py-2 bg-cream-200 hover:bg-cream-300 text-gray-800 text-xs font-bold rounded-xl transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+                        </button>
+                        <button onclick="nextFlashcard()" class="px-5 py-2 bg-textbook-purple hover:bg-purple-800 text-white text-xs font-bold rounded-xl transition-colors shadow-sm">
+                            Next Card <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVE RECALL SUB-MODULE 2: SENTENCE EMPHASIS LAB -->
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-6">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Module B: Interactive Cleft Sentence Lab</h3>
+                    <p class="text-xs text-gray-500">Transform neutral sentences into It-clauses or What-clauses for maximum emphasis.</p>
+                </div>
+
+                <div class="p-4 bg-cream-100 rounded-xl border border-cream-200 space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-gray-700">Select Input Target Sentence:</label>
+                        <select id="cleft-sample-select" onchange="loadCleftLab()" class="w-full text-xs p-2.5 rounded-lg border border-cream-300 bg-white font-medium text-gray-800 focus:outline-none">
+                            <option value="1">The women still do most of the household shopping at local supermarkets.</option>
+                            <option value="2">I like seeing the products before buying them.</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="transformCleft('it')" class="px-4 py-2.5 bg-purple-100 hover:bg-purple-200 text-textbook-purple text-xs font-bold rounded-xl transition-colors border border-purple-300 text-left flex items-center justify-between">
+                            <span>Transform to It-clause</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </button>
+                        <button onclick="transformCleft('what')" class="px-4 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold rounded-xl transition-colors border border-amber-300 text-left flex items-center justify-between">
+                            <span>Transform to What-clause</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </button>
+                    </div>
+
+                    <!-- Output Transformation Display -->
+                    <div id="cleft-output-box" class="p-4 bg-white rounded-xl border-2 border-purple-300 font-mono text-xs text-gray-800 min-h-[70px] flex flex-col justify-center">
+                        <span class="text-gray-400 italic">Select a transformation button above to test syntax logic...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVE RECALL SUB-MODULE 3: ZIGZAG COHESION BUILDER -->
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-6">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Module C: Zigzag Logic Flow Sequence Builder</h3>
+                    <p class="text-xs text-gray-500">Arrange these academic sentences to form a valid Given-before-New Zigzag progression.</p>
+                </div>
+
+                <div id="zigzag-game-container" class="space-y-4">
+                    <p class="text-xs text-gray-700 font-semibold">Click the sentences in correct logical order (1 -> 2):</p>
+                    
+                    <div id="zigzag-options" class="space-y-3 font-mono text-xs">
+                        <!-- Dynamic Options rendered by JS -->
+                    </div>
+
+                    <div id="zigzag-feedback" class="hidden p-3.5 rounded-xl text-xs font-bold"></div>
+
+                    <button onclick="resetZigzagGame()" class="px-4 py-2 bg-cream-200 hover:bg-cream-300 text-xs font-bold text-gray-800 rounded-xl">
+                        Reset Sequence Test
+                    </button>
+                </div>
+            </div>
+
+            <!-- ACTIVE RECALL SUB-MODULE 4: QUIZ CHALLENGE -->
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-6">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900">Module D: Complete Text Grammar Self-Assessment</h3>
+                        <p class="text-xs text-gray-500">Test every precise rule from the 2 uploaded pages.</p>
+                    </div>
+                    <span id="quiz-score" class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">Score: 0 / 4</span>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Dynamic quiz content -->
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TAB 3: MY STUDY NOTES -->
+        <section id="tab-notes" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 border border-cream-300 card-shadow space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-textbook-dark flex items-center gap-2">
+                            <i class="fa-solid fa-notebook text-textbook-purple"></i> My Master Grammar Notes
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-1">Review all custom notes you entered while exploring each unit.</p>
+                    </div>
+                    <button onclick="exportNotes()" class="px-4 py-2 bg-textbook-purple hover:bg-purple-800 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i> Export Notes
+                    </button>
+                </div>
+
+                <div id="all-notes-list" class="space-y-4 pt-4">
+                    <!-- Dynamic Notes Aggregator -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="mt-auto border-t border-cream-300 bg-white py-6 px-4 text-center text-xs text-gray-500">
+        <p class="font-medium text-gray-700">Ways Of Organising Texts &bull; Interactive Visual Grammar Blueprint</p>
+        <p class="mt-1 text-[11px] text-gray-400">Designed for Visual Learners & Active Recall Memory System</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        
+        // Navigation Switcher
+        function switchTab(tabId) {
+            ['study', 'recall', 'notes'].forEach(id => {
+                const tabEl = document.getElementById(`tab-${id}`);
+                const navBtn = document.getElementById(`nav-${id}`);
+                
+                if (id === tabId) {
+                    tabEl.classList.remove('hidden');
+                    navBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white text-textbook-purple shadow-sm";
+                } else {
+                    tabEl.classList.add('hidden');
+                    navBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-gray-600 hover:text-textbook-purple";
+                }
+            });
+
+            if (tabId === 'notes') {
+                renderAllNotes();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function saveNote(id) {
+            const val = document.getElementById(id).value;
+            localStorage.setItem(`grammar_note_${id}`, val);
+            updateNotesBadge();
+        }
+
+        function loadNotes() {
+            ['note-section-1', 'note-section-2', 'note-section-3', 'note-section-4', 'note-section-5'].forEach(id => {
+                const saved = localStorage.getItem(`grammar_note_${id}`);
+                const el = document.getElementById(id);
+                if (saved && el) {
+                    el.value = saved;
+                }
+            });
+            updateNotesBadge();
+        }
+
+        function updateNotesBadge() {
+            let count = 0;
+            ['note-section-1', 'note-section-2', 'note-section-3', 'note-section-4', 'note-section-5'].forEach(id => {
+                if (localStorage.getItem(`grammar_note_${id}`)?.trim()) {
+                    count++;
+                }
+            });
+            const badge = document.getElementById('notes-badge');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderAllNotes() {
+            const container = document.getElementById('all-notes-list');
+            const unitTitles = {
+                'note-section-1': 'Unit 1: The Subject (Informal/Formal & Introductory It)',
+                'note-section-2': 'Unit 2: Ellipsis (Leaving Words Out)',
+                'note-section-3': 'Unit 3: Organising Information in a Text (Zigzag Pattern)',
+                'note-section-4': 'Unit 4: Adding Emphasis or Contrast (It-clauses & What-clauses)',
+                'note-section-5': 'Unit 5: Repeating Ideas in a Text (Pronouns & Synonyms)'
+            };
+
+            let html = '';
+            let hasAny = false;
+
+            Object.keys(unitTitles).forEach(id => {
+                const text = localStorage.getItem(`grammar_note_${id}`);
+                if (text && text.trim()) {
+                    hasAny = true;
+                    html += `
+                        <div class="p-4 bg-cream-50 rounded-xl border border-cream-300 space-y-2">
+                            <h4 class="text-xs font-bold text-textbook-purple">${unitTitles[id]}</h4>
+                            <p class="text-xs text-gray-800 whitespace-pre-wrap font-mono">${escapeHtml(text)}</p>
+                        </div>
+                    `;
+                }
+            });
+
+            if (!hasAny) {
+                html = `
+                    <div class="text-center py-8 text-xs text-gray-400 bg-cream-50 rounded-xl border border-dashed border-cream-300">
+                        No custom study notes written yet. Add notes in the Visual Study tab to view them here!
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function exportNotes() {
+            let content = "=== WAYS OF ORGANISING TEXTS - STUDY NOTES ===\n\n";
+            const unitTitles = {
+                'note-section-1': 'Unit 1: The Subject',
+                'note-section-2': 'Unit 2: Ellipsis',
+                'note-section-3': 'Unit 3: Organising Information (Zigzag)',
+                'note-section-4': 'Unit 4: Emphasis & Contrast',
+                'note-section-5': 'Unit 5: Repeating Ideas'
+            };
+
+            Object.keys(unitTitles).forEach(id => {
+                const text = localStorage.getItem(`grammar_note_${id}`) || "(No notes)";
+                content += `${unitTitles[id]}\n${text}\n-----------------------------------\n\n`;
+            });
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Ways_Of_Organising_Texts_Notes.txt';
+            a.click();
+        }
+
+        const flashcards = [
+            {
+                tag: "Subject Choice",
+                q: "What word class is primarily used for subjects in formal academic contexts, and why?",
+                a: "Nouns or Noun Phrases. Native Logic: It makes messages sound objective and factual rather than personal."
+            },
+            {
+                tag: "Introductory It",
+                q: "Why do native speakers prefer 'It is clear that women do most shopping' over 'That women do most shopping is clear'?",
+                a: "End-Weight Principle: English avoids top-heavy subjects. Dummy 'It' puts the main verb first and heavy clauses at the end."
+            },
+            {
+                tag: "Ellipsis",
+                q: "What components can be left out in 'The students were researching and (they were) planning their seminar presentations'?",
+                a: "The subject pronoun ('they') and auxiliary verb ('were') can be omitted in coordinated clauses to avoid repetition."
+            },
+            {
+                tag: "Zigzag Pattern",
+                q: "How does the 'Zigzag Pattern' build paragraph cohesion in academic texts?",
+                a: "New information introduced at the END of sentence 1 becomes the KNOWN information placed at the START of sentence 2."
+            },
+            {
+                tag: "Emphasis Warning",
+                q: "Why is 'They are still the women who do most shopping' incorrect for emphasis?",
+                a: "Grammar Warning Rule: Cleft emphasis requires 'It' (It + be + focus + relative clause). 'They' cannot substitute for dummy 'It'."
+            }
+        ];
+
+        let currentFcIndex = 0;
+
+        function updateFlashcardUI() {
+            const card = flashcards[currentFcIndex];
+            document.getElementById('fc-tag').textContent = card.tag;
+            document.getElementById('fc-question').textContent = card.q;
+            document.getElementById('fc-answer').textContent = card.a;
+            document.getElementById('flashcard-counter').textContent = `Card ${currentFcIndex + 1} / ${flashcards.length}`;
+            
+            // Ensure unflipped on change
+            document.getElementById('flashcard-element').classList.remove('flipped');
+        }
+
+        function toggleFlashcard() {
+            document.getElementById('flashcard-element').classList.toggle('flipped');
+        }
+
+        function nextFlashcard() {
+            currentFcIndex = (currentFcIndex + 1) % flashcards.length;
+            updateFlashcardUI();
+        }
+
+        function prevFlashcard() {
+            currentFcIndex = (currentFcIndex - 1 + flashcards.length) % flashcards.length;
+            updateFlashcardUI();
+        }
+
+        function transformCleft(type) {
+            const sel = document.getElementById('cleft-sample-select').value;
+            const output = document.getElementById('cleft-output-box');
+
+            if (sel === '1') {
+                if (type === 'it') {
+                    output.innerHTML = `
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-purple-700 uppercase">Target: It-clause Transformation</span>
+                            <p class="text-sm font-bold text-purple-950">
+                                "It is still <span class="underline decoration-purple-500 bg-purple-100 px-1 rounded">the women</span> who do most of the household shopping at local supermarkets."
+                            </p>
+                            <p class="text-[11px] text-gray-500 font-sans">Highlighting focus: 'the women' in direct contrast to other demographics.</p>
+                        </div>
+                    `;
+                } else {
+                    output.innerHTML = `
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-amber-800 uppercase">Target: What-clause Transformation</span>
+                            <p class="text-sm font-bold text-amber-950">
+                                "<span class="bg-amber-100 px-1 rounded">What the women still do</span> is most of the household shopping at local supermarkets."
+                            </p>
+                            <p class="text-[11px] text-gray-500 font-sans">Highlighting focus: the primary action/duty performed.</p>
+                        </div>
+                    `;
+                }
+            } else if (sel === '2') {
+                if (type === 'it') {
+                    output.innerHTML = `
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-purple-700 uppercase">Target: It-clause Transformation</span>
+                            <p class="text-sm font-bold text-purple-950">
+                                "It is <span class="underline decoration-purple-500 bg-purple-100 px-1 rounded">being able to see the products</span> that I like."
+                            </p>
+                            <p class="text-[11px] text-gray-500 font-sans">Spotlighting the exact feature preferred.</p>
+                        </div>
+                    `;
+                } else {
+                    output.innerHTML = `
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold text-amber-800 uppercase">Target: What-clause Transformation</span>
+                            <p class="text-sm font-bold text-amber-950">
+                                "<span class="bg-amber-100 px-1 rounded">What I like</span> is being able to see the products."
+                            </p>
+                            <p class="text-[11px] text-gray-500 font-sans">Highlights seeing products in contrast with online shopping where you can't see them.</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function loadCleftLab() {
+            document.getElementById('cleft-output-box').innerHTML = '<span class="text-gray-400 italic">Select a transformation button above to test syntax logic...</span>';
+        }
+
+        const zigzagSentences = [
+            { id: 'A', text: "People appear to do their shopping on a weekly basis at large supermarkets.", isFirst: true },
+            { id: 'B', text: "These supermarkets seem to have largely replaced the smaller, individual shops.", isFirst: false }
+        ];
+
+        let selectedZigzagOrder = [];
+
+        function renderZigzagGame() {
+            const container = document.getElementById('zigzag-options');
+            container.innerHTML = '';
+            
+            // Randomize display order
+            const shuffled = [...zigzagSentences].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3.5 bg-cream-50 hover:bg-purple-50 rounded-xl border border-cream-300 transition-all flex items-start gap-3";
+                btn.onclick = () => selectZigzagSentence(item, btn);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-cream-200 text-gray-700 flex items-center justify-center font-bold text-xs shrink-0 font-sans">?</span>
+                    <span class="text-gray-800 leading-snug">${item.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('zigzag-feedback').className = "hidden";
+            selectedZigzagOrder = [];
+        }
+
+        function selectZigzagSentence(item, btnEl) {
+            if (selectedZigzagOrder.find(x => x.id === item.id)) return;
+
+            selectedZigzagOrder.push(item);
+            btnEl.classList.add('border-purple-500', 'bg-purple-100/50');
+            btnEl.querySelector('span').textContent = selectedZigzagOrder.length;
+
+            if (selectedZigzagOrder.length === 2) {
+                checkZigzagResult();
+            }
+        }
+
+        function checkZigzagResult() {
+            const feedback = document.getElementById('zigzag-feedback');
+            feedback.classList.remove('hidden');
+
+            if (selectedZigzagOrder[0].isFirst && !selectedZigzagOrder[1].isFirst) {
+                feedback.className = "p-3.5 rounded-xl text-xs font-bold bg-green-100 text-green-900 border border-green-300";
+                feedback.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Excellent Cohesion!
+                    <p class="font-normal mt-1">Sentence #1 ends with 'large supermarkets' (NEW info), which becomes 'These supermarkets' (MENTIONED BEFORE) at the start of Sentence #2.</p>
+                `;
+            } else {
+                feedback.className = "p-3.5 rounded-xl text-xs font-bold bg-red-100 text-red-900 border border-red-300";
+                feedback.innerHTML = `
+                    <i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i> Incorrect Progression!
+                    <p class="font-normal mt-1">Starting with 'These supermarkets' breaks cohesion because 'these' has no prior referent!</p>
+                `;
+            }
+        }
+
+        function resetZigzagGame() {
+            renderZigzagGame();
+        }
+
+        const quizData = [
+            {
+                q: "1. In academic writing, subjects are usually nouns or noun phrases because they:",
+                options: [
+                    "A) Make the sentence sound informal and personal",
+                    "B) Make the message sound factual rather than personal",
+                    "C) Allow the writer to use personal pronouns like 'I' and 'you'",
+                    "D) Omit necessary verbs"
+                ],
+                correct: 1,
+                explanation: "Textbook rule: In formal contexts (e.g. academic writing) subjects are often nouns or noun phrases, which makes the message sound factual rather than personal."
+            },
+            {
+                q: "2. Which sentence correctly uses the 'Introductory It' structure?",
+                options: [
+                    "A) That women do most of the shopping is clear.",
+                    "B) To note that these respondents were interviewed at the supermarket is important.",
+                    "C) It is clear that women do most of the shopping.",
+                    "D) Clear that women do most of the shopping it is."
+                ],
+                correct: 2,
+                explanation: "Textbook rule: 'It is clear that women do most of the shopping' is correct. The alternative 'That women do...' is unnatural."
+            },
+            {
+                q: "3. Identify the sentence that INCORRECTLY attempts an It-clause emphasis:",
+                options: [
+                    "A) It is still the women who do most of the shopping.",
+                    "B) They are still the women who do most of the shopping.",
+                    "C) What I like is being able to see the products.",
+                    "D) It was the supermarket that replaced smaller shops."
+                ],
+                correct: 1,
+                explanation: "Textbook warning: ⚠️ We cannot say: 'They are still the women who do most of the shopping.' Cleft emphasis strictly requires dummy 'It'."
+            },
+            {
+                q: "4. What verb form normally follows a 'What-clause' (e.g. 'What I like ...')?",
+                options: [
+                    "A) Plural verb (are / were)",
+                    "B) Singular verb (is / was)",
+                    "C) Infinitive without to",
+                    "D) Modal verb only"
+                ],
+                correct: 1,
+                explanation: "Textbook rule: We normally use a singular verb after a what-clause (e.g., 'What I like IS...')."
+            }
+        ];
+
+        let userQuizAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, qIndex) => {
+                const card = document.createElement('div');
+                card.className = "p-5 bg-cream-50 rounded-xl border border-cream-300 space-y-3";
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="flex items-center gap-3 p-2.5 bg-white rounded-lg border border-cream-200 cursor-pointer hover:bg-purple-50/50 transition-colors text-xs font-medium text-gray-800">
+                            <input type="radio" name="quiz_q_${qIndex}" value="${optIndex}" onchange="answerQuiz(${qIndex}, ${optIndex})" class="text-textbook-purple focus:ring-purple-400">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <h4 class="text-xs sm:text-sm font-bold text-gray-900">${q.q}</h4>
+                    <div class="space-y-2">${optionsHtml}</div>
+                    <div id="quiz-feedback-${qIndex}" class="hidden p-3 rounded-lg text-xs font-bold mt-2"></div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function answerQuiz(qIndex, optIndex) {
+            userQuizAnswers[qIndex] = optIndex;
+            const q = quizData[qIndex];
+            const feedbackEl = document.getElementById(`quiz-feedback-${qIndex}`);
+            feedbackEl.classList.remove('hidden');
+
+            if (optIndex === q.correct) {
+                feedbackEl.className = "p-3 rounded-lg text-xs font-bold mt-2 bg-green-100 text-green-900 border border-green-300";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Correct! ${q.explanation}`;
+            } else {
+                feedbackEl.className = "p-3 rounded-lg text-xs font-bold mt-2 bg-red-100 text-red-900 border border-red-300";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i> Incorrect. ${q.explanation}`;
+            }
+
+            // Update Total Score
+            let correctCount = 0;
+            Object.keys(userQuizAnswers).forEach(idx => {
+                if (userQuizAnswers[idx] === quizData[idx].correct) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('quiz-score').textContent = `Score: ${correctCount} / ${quizData.length}`;
+        }
+
+        // Initialize Application
+        window.onload = function() {
+            loadNotes();
+            updateFlashcardUI();
+            renderZigzagGame();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
